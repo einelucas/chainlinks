@@ -1,131 +1,136 @@
-# LinkPage — Plataforma de páginas de links (estilo Linktree)
+<div align="center">
 
-SaaS multi-usuário onde qualquer pessoa cria conta e ganha uma página de
-links personalizável em `seusite.com/seu-usuario`. O painel admin permite
-editar tudo visualmente: links, ícones, cores, fundo (cor/gradiente/imagem),
-fonte, estilo dos botões e efeito hover — com preview ao vivo.
+<img src="./public/Logo.png" alt="ChainLinks" width="140" />
 
-Baseado no design original do projeto **GYM W5 Links** (visual neon/glass em
-HTML/CSS puro), agora transformado em uma plataforma multi-tenant com Next.js.
+# ChainLinks
 
-## Stack
+**Plataforma multiusuário para criar páginas de links personalizadas com editor visual e pré-visualização em tempo real.**
 
-- **Next.js 16** (App Router) + TypeScript
-- **Prisma** + SQLite em dev / **PostgreSQL** recomendado em produção
-- **Auth.js (NextAuth v5)** — login por email/senha
-- **Tailwind CSS 4** — estilização do painel admin
-- **dnd-kit** — reordenar links por arrastar
-- **react-colorful** — seletor de cores
+<img src="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,postgres,prisma,supabase,vercel&theme=dark" alt="TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Prisma, Supabase e Vercel" />
 
-## Rodando localmente
+</div>
 
-Pré-requisito: Node.js 20.9+ instalado.
+## Sobre o projeto
+
+O ChainLinks transforma uma página de links em uma experiência personalizável. Cada usuário cria uma conta, escolhe um nome exclusivo e publica sua própria página em `/{username}`.
+
+O painel reúne gerenciamento de conteúdo, identidade visual e pré-visualização responsiva. As alterações são aplicadas no mesmo componente usado pela página pública, reduzindo diferenças entre o que aparece no editor e o que o visitante visualiza.
+
+## Funcionalidades
+
+- Cadastro e login por e-mail e senha com Supabase Auth
+- Autenticação com Google configurada pelo Supabase
+- Página pública exclusiva para cada usuário
+- Criação, edição, ativação, exclusão e ordenação de links
+- Cadastro e ordenação de redes sociais
+- Biblioteca de ícones e suporte a ícones personalizados
+- Personalização de foto, nome, biografia e favicon
+- Fundo com cor, gradiente ou imagem
+- Controles de tipografia, botões, sombras e efeitos de hover
+- Galeria de templates de aparência
+- Pré-visualização ao vivo para desktop e dispositivos móveis
+- Controle de publicação, compartilhamento e QR Code
+- Tema claro ou escuro no painel administrativo
+
+## Tecnologias
+
+| Camada | Tecnologias |
+| --- | --- |
+| Aplicação | Next.js 16, React 19 e TypeScript |
+| Interface | Tailwind CSS 4, CSS Modules, `react-colorful` e Simple Icons |
+| Autenticação | Supabase Auth e `@supabase/ssr` |
+| Dados | PostgreSQL, Prisma ORM e Zod |
+| Interação | dnd-kit para ordenação por arrastar e soltar |
+| Deploy recomendado | Vercel e PostgreSQL gerenciado |
+
+## Arquitetura
+
+```text
+src/
+├── app/
+│   ├── (auth)/              # Login e cadastro
+│   ├── [username]/          # Página pública de cada usuário
+│   ├── admin/               # Editor protegido por sessão
+│   └── api/                 # Página, links, redes sociais e disponibilidade
+├── components/
+│   ├── PublicLinkPage.tsx   # Renderização pública e preview
+│   └── admin/               # Abas e controles do editor
+├── lib/                     # Prisma, validações, tipos e templates
+└── utils/supabase/          # Clientes Supabase para servidor e navegador
+
+prisma/schema.prisma         # Page, LinkItem e SocialIcon
+```
+
+O Supabase gerencia a identidade dos usuários. O PostgreSQL da aplicação armazena as páginas, os links e as configurações visuais; o UUID do Supabase conecta cada conta à sua página.
+
+## Como executar
+
+### Requisitos
+
+- Node.js 20.9 ou superior
+- npm
+- Banco PostgreSQL
+- Projeto no Supabase
+
+### Instalação
 
 ```bash
-# 1. Instalar dependências (isso também gera o Prisma Client)
+git clone https://github.com/einelucas/chainlinks.git
+cd chainlinks
 npm install
+```
 
-# 2. Criar o banco de dados local (SQLite) a partir do schema
+Copie o arquivo de exemplo:
+
+```bash
+cp .env.example .env
+```
+
+Configure as variáveis:
+
+```env
+DATABASE_URL="postgresql://usuario:senha@host:5432/chainlinks"
+NEXT_PUBLIC_SUPABASE_URL="https://seu-projeto.supabase.co"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="sua-chave-publica"
+```
+
+Crie as tabelas e inicie o projeto:
+
+```bash
 npm run db:push
-
-# 3. Rodar em desenvolvimento
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. Crie uma conta em `/register`, você será
-redirecionado automaticamente para `/admin`. Sua página pública fica em
-`http://localhost:3000/seu-usuario`.
+Acesse [http://localhost:3000](http://localhost:3000). O painel fica em `/admin` e a página publicada em `/{username}`.
 
-> Se `npm install` falhar ao baixar os binários do Prisma por causa de rede
-> restrita/firewall corporativo, rode novamente em uma rede sem bloqueios —
-> o Prisma precisa baixar o "engine" na primeira instalação.
+## Scripts
 
-## Variáveis de ambiente
+| Comando | Função |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o Prisma Client e o build de produção |
+| `npm start` | Inicia o build de produção |
+| `npm run lint` | Executa o ESLint |
+| `npm run db:push` | Sincroniza o schema com o banco |
+| `npm run db:studio` | Abre o Prisma Studio |
 
-Copie `.env.example` para `.env` e ajuste:
+## Autenticação com Google
 
-```
-DATABASE_URL="file:./dev.db"          # ou a URL do Postgres em produção
-AUTH_SECRET="gere-um-valor-aleatorio" # ex: openssl rand -base64 32
-NEXTAUTH_URL="http://localhost:3000"  # URL da sua aplicação
-```
+Ative o provedor Google em **Supabase → Authentication → Providers**. No Google Cloud Console, autorize a URL de callback exibida pelo Supabase:
 
-## Deploy na Vercel (recomendado)
-
-1. Suba este projeto para um repositório no GitHub.
-2. Crie um banco Postgres gerenciado — [Vercel Postgres](https://vercel.com/storage/postgres),
-   [Neon](https://neon.tech) ou [Supabase](https://supabase.com) (todos têm plano free).
-3. No `prisma/schema.prisma`, troque:
-   ```prisma
-   datasource db {
-     provider = "postgresql"
-     url      = env("DATABASE_URL")
-   }
-   ```
-4. Importe o projeto na [Vercel](https://vercel.com/new), configure as
-   variáveis de ambiente (`DATABASE_URL`, `AUTH_SECRET`, `NEXTAUTH_URL` com a
-   URL final do deploy).
-5. No primeiro deploy, rode `npx prisma db push` apontando para a
-   `DATABASE_URL` de produção (localmente, com o `.env` de produção) para
-   criar as tabelas.
-
-## Estrutura do projeto
-
-```
-prisma/schema.prisma        modelos: User, Page, LinkItem, SocialIcon
-src/app/(auth)/login        página de login
-src/app/(auth)/register     página de cadastro
-src/app/admin               painel admin (protegido por sessão)
-src/app/[username]          página pública de cada usuário
-src/app/api/...             rotas da API (auth, page, links, social-icons)
-src/components              PublicLinkPage (renderiza a página pública)
-src/components/admin        abas do painel: Links, Redes sociais, Aparência, Perfil
-src/lib                     prisma client, auth config, validação, tipos
+```text
+https://SEU-PROJETO.supabase.co/auth/v1/callback
 ```
 
-## Painel administrativo
+## Armazenamento de imagens
 
-O painel foi redesenhado com foco em clareza, velocidade e uso em dispositivos
-móveis. A navegação agora separa conteúdo, personalização e configurações; o
-preview permanece fixo no desktop e abre em uma gaveta dedicada no celular.
+No MVP, foto de perfil, fundo e ícones personalizados podem ser armazenados como `base64` no banco. Essa abordagem simplifica o desenvolvimento, mas não é indicada para grande volume de usuários. Para escalar, o próximo passo é enviar os arquivos para Vercel Blob, Cloudinary ou outro armazenamento e persistir apenas a URL.
 
-- **Links:** criação, edição, ativação, exclusão, upload de ícone e ordenação por arrastar.
-- **Redes sociais:** inclusão de canais, edição do destino e ícone personalizado.
-- **Aparência:** controles organizados em Fundo, Tipografia, Botões e Efeitos.
-- **Perfil:** foto, nome, bio, endereço público e controle de publicação.
-- **Salvamento:** indicador visual para estados salvando, salvo e erro.
+## Próximas evoluções
 
-## Como funciona a customização
-
-Cada `Page` no banco guarda todos os valores de estilo (cores, fonte,
-fundo, arredondamento de botão, cor de hover etc). O componente
-`PublicLinkPage` lê esses valores e monta o CSS dinamicamente via CSS
-variables — o mesmo componente é usado tanto na página pública quanto no
-preview ao vivo do painel admin, então o que você edita é exatamente o
-que fica publicado.
-
-## Sobre upload de imagens (importante para produção)
-
-Para simplificar o MVP, as imagens (foto de perfil, fundo, ícones customizados)
-são salvas como `base64` diretamente no banco de dados. Isso funciona em
-qualquer ambiente sem configuração extra, mas não é o ideal em escala (deixa
-o banco pesado e a página mais lenta de carregar).
-
-Para produção com muitos usuários, recomenda-se trocar por um serviço de
-armazenamento de arquivos, salvando apenas a URL no banco:
-
-- Vercel Blob (mais simples de integrar na Vercel)
-- Cloudinary (inclui otimização automática de imagem)
-- UploadThing
-
-O ponto de troca fica isolado em `src/components/admin/ImageUploadField.tsx`
-(função `handleFile`) — hoje ela converte o arquivo para base64; bastaria
-trocar por um upload para o serviço escolhido e passar a URL retornada.
-
-## Próximos passos sugeridos
-
-- Página 404 customizada para usuários inexistentes ou não publicados
-- Contagem de cliques por link (o campo `clicks` já existe no schema)
-- Limite de plano (free vs pago) usando um campo `plan` no `User`
-- Multi-idioma
-- Domínio customizado por usuário
+- Métricas de visualização e cliques
+- Planos com limites de recursos
+- Domínios personalizados
+- Armazenamento externo de imagens
+- Internacionalização
+- Testes automatizados dos principais fluxos
