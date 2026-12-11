@@ -11,7 +11,7 @@
   --mint: #83f3c6;
   --black: #04100b;
   color: var(--foreground);
-  font-family: Inter, "Segoe UI", sans-serif;
+  font-family: var(--chainlinks-font);
   text-rendering: optimizeLegibility;
 }
 
@@ -1778,51 +1778,6 @@ html {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.faq-list details {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.faq-list summary {
-  min-height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  list-style: none;
-  color: #e1e8e4;
-  font-size: 16px;
-  font-weight: 620;
-  cursor: pointer;
-}
-
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-list summary span {
-  flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  color: var(--green-bright);
-  transition: transform 200ms ease;
-}
-
-.faq-list details[open] summary span {
-  transform: rotate(45deg);
-}
-
-.faq-list details > p {
-  max-width: 680px;
-  margin: -7px 55px 30px 0;
-  color: #829089;
-  font-size: 14px;
-  line-height: 1.72;
-}
-
 .final-cta {
   min-height: 530px;
   padding: 92px 32px;
@@ -2351,10 +2306,6 @@ html {
     font-size: 48px;
   }
 
-  .faq-list summary {
-    min-height: 76px;
-    font-size: 14px;
-  }
 
   .final-cta {
     min-height: 510px;
@@ -2437,4 +2388,30 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* MUI landing controls preserve the original brand geometry. */
+.site-shell .landing-faq-item {
+  background: transparent;
+  color: #e1e8e4;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin: 0;
+}
+.site-shell .landing-faq-item::before { display: none; }
+.site-shell .landing-faq-item .MuiAccordionSummary-root {
+  min-height: 84px;
+  padding: 0;
+  gap: 20px;
+  font-size: 16px;
+  font-weight: 620;
+}
+.site-shell .landing-faq-item .MuiAccordionSummary-content { margin: 14px 0; }
+.site-shell .landing-faq-item .MuiAccordionSummary-expandIconWrapper.Mui-expanded { transform: rotate(45deg); }
+.site-shell .landing-faq-icon {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,.1); border-radius: 50%; color: var(--green-bright);
+}
+.site-shell .landing-faq-item .MuiAccordionDetails-root { padding: 0 55px 30px 0; color: #829089; font-size: 14px; line-height: 1.72; }
+@media (max-width: 680px) {
+  .site-shell .landing-faq-item .MuiAccordionSummary-root { min-height: 76px; font-size: 14px; }
 }

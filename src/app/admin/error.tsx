@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useEffect } from "react";
 import Link from "next/link";
 
@@ -25,13 +26,13 @@ export default function AdminError({
           as variáveis DATABASE_URL, AUTH_SECRET e NEXTAUTH_URL.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <button
+          <ButtonBase
             type="button"
             onClick={reset}
             className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-black transition hover:bg-emerald-400"
           >
             Tentar novamente
-          </button>
+          </ButtonBase>
           <Link
             href="/login"
             className="rounded-lg border border-neutral-700 px-4 py-2 text-sm text-neutral-300 transition hover:border-neutral-500 hover:text-white"

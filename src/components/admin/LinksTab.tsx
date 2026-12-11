@@ -1,5 +1,9 @@
 "use client";
 
+import { EditorInput } from "@/components/ui/EditorInput";
+import ButtonBase from "@mui/material/ButtonBase";
+import Switch from "@mui/material/Switch";
+import Paper from "@mui/material/Paper";
 import { useState } from "react";
 import {
   DndContext,
@@ -76,7 +80,7 @@ export default function LinksTab({
 
   return (
     <div className="editor-stack">
-      <section className="editor-card editor-add-card">
+      <Paper component="section" elevation={0} className="editor-card editor-add-card">
         <div className="editor-card-heading">
           <span className="editor-card-icon"><LinksIcon /></span>
           <div>
@@ -88,7 +92,7 @@ export default function LinksTab({
         <div className="editor-field-grid editor-field-grid-2">
           <label className="editor-field">
             <span>Título do link</span>
-            <input
+            <EditorInput
               type="text"
               placeholder="Ex: Meu Instagram"
               value={newLabel}
@@ -97,7 +101,7 @@ export default function LinksTab({
           </label>
           <label className="editor-field">
             <span>URL de destino</span>
-            <input
+            <EditorInput
               type="url"
               placeholder="https://..."
               value={newUrl}
@@ -109,7 +113,7 @@ export default function LinksTab({
         <IconField value={newIcon} onChange={setNewIcon} compact />
 
         <div className="editor-card-actions">
-          <button
+          <ButtonBase
             type="button"
             onClick={handleAdd}
             className="admin-primary-button"
@@ -117,9 +121,9 @@ export default function LinksTab({
           >
             <PlusIcon />
             Adicionar link
-          </button>
+          </ButtonBase>
         </div>
-      </section>
+      </Paper>
 
       <section className="editor-list-section">
         <div className="editor-list-heading">
@@ -218,7 +222,7 @@ function SortableLinkRow({
           )}
         </span>
 
-        <button
+        <ButtonBase
           type="button"
           onClick={onToggleExpand}
           className="editor-item-copy"
@@ -226,28 +230,25 @@ function SortableLinkRow({
         >
           <strong>{link.label}</strong>
           <span>{link.url}</span>
-        </button>
+        </ButtonBase>
 
-        <label className="editor-switch" title={link.isActive ? "Link ativo" : "Link inativo"}>
-          <input
-            type="checkbox"
-            checked={link.isActive}
+        <label className="mui-editor-switch editor-switch-status" title={link.isActive ? "Link ativo" : "Link inativo"}>
+          <Switch size="small" checked={link.isActive}
             onChange={(event) => onUpdate(link.id, { isActive: event.target.checked })}
           />
-          <span aria-hidden="true" />
           <small>{link.isActive ? "Ativo" : "Inativo"}</small>
         </label>
 
-        <button
+        <ButtonBase
           type="button"
           onClick={onToggleExpand}
           className={`editor-row-action editor-expand-button ${expanded ? "is-open" : ""}`}
           aria-label={expanded ? "Recolher edição" : "Editar link"}
         >
           <ChevronIcon />
-        </button>
+        </ButtonBase>
 
-        <button
+        <ButtonBase
           type="button"
           onClick={() => onDelete(link.id)}
           className="editor-row-action editor-delete-button"
@@ -255,7 +256,7 @@ function SortableLinkRow({
           title="Excluir link"
         >
           <TrashIcon />
-        </button>
+        </ButtonBase>
       </div>
 
       {expanded && (
@@ -263,7 +264,7 @@ function SortableLinkRow({
           <div className="editor-field-grid editor-field-grid-2">
             <label className="editor-field">
               <span>Título</span>
-              <input
+              <EditorInput
                 type="text"
                 value={link.label}
                 onChange={(event) => onUpdate(link.id, { label: event.target.value })}
@@ -271,7 +272,7 @@ function SortableLinkRow({
             </label>
             <label className="editor-field">
               <span>URL de destino</span>
-              <input
+              <EditorInput
                 type="url"
                 value={link.url}
                 onChange={(event) => onUpdate(link.id, { url: event.target.value })}
@@ -286,14 +287,14 @@ function SortableLinkRow({
           />
 
           <div className="editor-mobile-delete">
-            <button
+            <ButtonBase
               type="button"
               onClick={() => onDelete(link.id)}
               className="editor-danger-button"
             >
               <TrashIcon />
               Excluir link
-            </button>
+            </ButtonBase>
           </div>
         </div>
       )}

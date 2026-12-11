@@ -1,3 +1,6 @@
+"use client";
+
+import ButtonBase from "@mui/material/ButtonBase";
 import { APPEARANCE_TEMPLATES, type TemplateTheme } from "@/lib/appearance-templates";
 import { CheckIcon } from "./AdminIcons";
 
@@ -26,7 +29,7 @@ export default function TemplateGallery({ current, onApply }: Props) {
         const active = isActive(current, template.theme);
 
         return (
-          <button
+          <ButtonBase
             type="button"
             key={template.id}
             className={`template-card ${active ? "is-active" : ""}`}
@@ -62,7 +65,7 @@ export default function TemplateGallery({ current, onApply }: Props) {
               <strong>{template.name}</strong>
               <small>{template.description}</small>
             </span>
-          </button>
+          </ButtonBase>
         );
       })}
     </div>

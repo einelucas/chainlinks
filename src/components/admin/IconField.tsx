@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useState } from "react";
 import type { IconColorMode } from "@/lib/icon-library";
 import IconLibraryPicker from "./IconLibraryPicker";
@@ -27,20 +28,20 @@ export default function IconField({
   return (
     <div>
       <div className="icon-field-tabs">
-        <button
+        <ButtonBase
           type="button"
           className={`icon-field-tab ${mode === "library" ? "is-active" : ""}`}
           onClick={() => setMode("library")}
         >
           Biblioteca
-        </button>
-        <button
+        </ButtonBase>
+        <ButtonBase
           type="button"
           className={`icon-field-tab ${mode === "upload" ? "is-active" : ""}`}
           onClick={() => setMode("upload")}
         >
           Upload
-        </button>
+        </ButtonBase>
       </div>
 
       {mode === "library" ? (

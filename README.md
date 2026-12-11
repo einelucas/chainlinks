@@ -37,7 +37,7 @@ O painel reúne gerenciamento de conteúdo, identidade visual e pré-visualizaç
 | Camada | Tecnologias |
 | --- | --- |
 | Aplicação | Next.js 16, React 19 e TypeScript |
-| Interface | Tailwind CSS 4, CSS Modules, `react-colorful` e Simple Icons |
+| Interface | Material UI 7, Emotion, Manrope Variable, Tailwind CSS 4, CSS Modules, `react-colorful` e Simple Icons |
 | Autenticação | Supabase Auth e `@supabase/ssr` |
 | Dados | PostgreSQL, Prisma ORM e Zod |
 | Interação | dnd-kit para ordenação por arrastar e soltar |
@@ -134,3 +134,11 @@ No MVP, foto de perfil, fundo e ícones personalizados podem ser armazenados com
 - Armazenamento externo de imagens
 - Internacionalização
 - Testes automatizados dos principais fluxos
+
+## Design system
+
+A interface do produto usa Manrope Variable (Fontsource, hospedada no próprio build), Material UI e o tema central `src/components/ui/theme.ts`. O painel acompanha o cookie de tema existente. O CSS de layout e das páginas personalizáveis permanece onde necessário; a fonte configurável das páginas públicas não foi alterada. O editor usa os componentes MUI compartilhados em `src/components/ui`, e a landing page usa componentes em `src/components/landing`.
+
+### Validação de interface
+
+Após `npm run build`, execute `npx playwright install chromium` e `npm run test:smoke`. Os testes verificam a landing page e autenticação em desktop e mobile, incluindo Manrope, navegação, FAQ e overflow. O GitHub Actions executa instalação reproduzível, lint, build e esses testes sem credenciais reais de produção.

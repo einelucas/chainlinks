@@ -1,5 +1,8 @@
 "use client";
 
+import { EditorInput, EditorSelect } from "@/components/ui/EditorInput";
+import ButtonBase from "@mui/material/ButtonBase";
+import Paper from "@mui/material/Paper";
 import { useState } from "react";
 import type { SocialIconData } from "@/lib/types";
 import { SOCIAL_PLATFORMS } from "@/lib/types";
@@ -57,7 +60,7 @@ export default function SocialTab({ socials, onAdd, onUpdate, onDelete }: Props)
 
   return (
     <div className="editor-stack">
-      <section className="editor-card editor-add-card">
+      <Paper component="section" elevation={0} className="editor-card editor-add-card">
         <div className="editor-card-heading">
           <span className="editor-card-icon"><SocialIcon /></span>
           <div>
@@ -69,18 +72,18 @@ export default function SocialTab({ socials, onAdd, onUpdate, onDelete }: Props)
         <div className="editor-field-grid editor-social-add-grid">
           <label className="editor-field">
             <span>Canal</span>
-            <select value={platform} onChange={(event) => setPlatform(event.target.value)}>
+            <EditorSelect value={platform} onChange={(event) => setPlatform(event.target.value)}>
               {SOCIAL_PLATFORMS.map((item) => (
                 <option key={item} value={item}>
                   {PLATFORM_LABELS[item]}
                 </option>
               ))}
-            </select>
+            </EditorSelect>
           </label>
 
           <label className="editor-field">
             <span>{channelFieldLabel(platform)}</span>
-            <input
+            <EditorInput
               type="text"
               placeholder={channelPlaceholder(platform)}
               value={input}
@@ -96,7 +99,7 @@ export default function SocialTab({ socials, onAdd, onUpdate, onDelete }: Props)
         )}
 
         <div className="editor-card-actions">
-          <button
+          <ButtonBase
             type="button"
             onClick={handleAdd}
             className="admin-primary-button"
@@ -104,9 +107,9 @@ export default function SocialTab({ socials, onAdd, onUpdate, onDelete }: Props)
           >
             <PlusIcon />
             Adicionar canal
-          </button>
+          </ButtonBase>
         </div>
-      </section>
+      </Paper>
 
       <section className="editor-list-section">
         <div className="editor-list-heading">
@@ -145,7 +148,7 @@ export default function SocialTab({ socials, onAdd, onUpdate, onDelete }: Props)
                       <span>Canal conectado</span>
                     </div>
 
-                    <button
+                    <ButtonBase
                       type="button"
                       onClick={() => onDelete(social.id)}
                       className="editor-row-action editor-delete-button"
@@ -153,13 +156,13 @@ export default function SocialTab({ socials, onAdd, onUpdate, onDelete }: Props)
                       title="Excluir canal"
                     >
                       <TrashIcon />
-                    </button>
+                    </ButtonBase>
                   </div>
 
                   <div className="editor-social-details">
                     <label className="editor-field">
                       <span>{channelFieldLabel(social.platform)}</span>
-                      <input
+                      <EditorInput
                         type="text"
                         value={extractChannelInput(social.platform, social.url)}
                         onChange={(event) =>

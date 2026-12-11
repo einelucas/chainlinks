@@ -1,5 +1,9 @@
 "use client";
 
+import { EditorInput } from "@/components/ui/EditorInput";
+import ButtonBase from "@mui/material/ButtonBase";
+import Switch from "@mui/material/Switch";
+import Paper from "@mui/material/Paper";
 import { useState } from "react";
 import {
   PROFILE_IMAGE_SIZE_MAX,
@@ -44,7 +48,7 @@ export default function ProfileTab({
 
   return (
     <div className="editor-stack">
-      <section className="editor-card profile-identity-card">
+      <Paper component="section" elevation={0} className="editor-card profile-identity-card">
         <div className="editor-card-heading">
           <span className="editor-card-icon"><ProfileIcon /></span>
           <div>
@@ -64,7 +68,7 @@ export default function ProfileTab({
           <span className="appearance-field-label">Tamanho da foto</span>
           <div className="appearance-choice-grid appearance-size-choices appearance-image-size-choices">
             {PROFILE_IMAGE_SIZE_PRESETS.map((preset) => (
-              <button
+              <ButtonBase
                 type="button"
                 key={preset.value}
                 onClick={() => onUpdate({ profileImageSize: preset.value })}
@@ -73,7 +77,7 @@ export default function ProfileTab({
                 <i className={`profile-size-demo is-${preset.value}`} />
                 <strong>{preset.label}</strong>
                 <small>{preset.value}px</small>
-              </button>
+              </ButtonBase>
             ))}
           </div>
 
@@ -93,7 +97,7 @@ export default function ProfileTab({
         <div className="editor-field-grid">
           <label className="editor-field">
             <span>Nome exibido</span>
-            <input
+            <EditorInput
               type="text"
               value={displayName}
               onChange={(event) => onUpdate({ displayName: event.target.value })}
@@ -103,7 +107,7 @@ export default function ProfileTab({
 
           <label className="editor-field">
             <span>Bio / descrição</span>
-            <textarea
+            <EditorInput
               value={bio}
               rows={4}
               maxLength={180}
@@ -113,9 +117,9 @@ export default function ProfileTab({
             <small className="editor-character-count">{bio.length}/180</small>
           </label>
         </div>
-      </section>
+      </Paper>
 
-      <section className="editor-card">
+      <Paper component="section" elevation={0} className="editor-card">
         <div className="editor-card-heading">
           <span className="editor-card-icon"><EyeIcon /></span>
           <div>
@@ -128,9 +132,10 @@ export default function ProfileTab({
           <span>Endereço da sua página</span>
           <div className={`editor-url-field ${usernameError ? "has-error" : ""}`}>
             <span>chainlinks.me/</span>
-            <input
+            <EditorInput
               type="text"
               value={localUsername}
+              aria-invalid={Boolean(usernameError)}
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
@@ -158,16 +163,13 @@ export default function ProfileTab({
                 : "Somente você consegue acessar a página enquanto edita."}
             </small>
           </span>
-          <span className="editor-switch editor-switch-large">
-            <input
-              type="checkbox"
-              checked={isPublished}
+          <span className="mui-editor-switch">
+            <Switch size="small" checked={isPublished}
               onChange={(event) => onUpdate({ isPublished: event.target.checked })}
             />
-            <span aria-hidden="true" />
           </span>
         </label>
-      </section>
+      </Paper>
     </div>
   );
 }

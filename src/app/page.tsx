@@ -1,23 +1,10 @@
 import Image from "next/image";
+import EditorDemo from "@/components/landing/EditorDemo";
+import LandingButton from "@/components/landing/LandingButton";
+import LandingFaq from "@/components/landing/LandingFaq";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-
-const editorNav = [
-  { icon: "◉", label: "Estilo", active: true },
-  { icon: "↗", label: "Links" },
-  { icon: "Aa", label: "Fontes" },
-  { icon: "✦", label: "Efeitos" },
-  { icon: "⚙", label: "Config." },
-];
-
-const previewLinks = [
-  { icon: "▶", label: "Assista ao meu último vídeo", featured: true },
-  { icon: "↗", label: "Meus links e recomendações" },
-  { icon: "▤", label: "E-book gratuito: Comece aqui" },
-  { icon: "♧", label: "Grupo exclusivo da comunidade" },
-  { icon: "✉", label: "Entre em contato comigo" },
-];
 
 const examples = [
   {
@@ -89,235 +76,6 @@ function Brand() {
   );
 }
 
-function EditorDemo() {
-  return (
-    <div className="editor-scene" id="demonstracao">
-      <div className="editor-callout editor-callout-colors" aria-hidden="true">
-        Cores
-      </div>
-      <div className="editor-callout editor-callout-fonts" aria-hidden="true">
-        Fontes
-      </div>
-      <div className="editor-callout editor-callout-hover" aria-hidden="true">
-        Hover
-      </div>
-
-      <div className="editor-window">
-        <div className="editor-topbar">
-          <div className="editor-title">
-            <span className="editor-back" aria-hidden="true">
-              ←
-            </span>
-            <strong>Editor visual</strong>
-          </div>
-          <div className="editor-devices" aria-hidden="true">
-            <span>▣</span>
-            <span>▯</span>
-          </div>
-          <div className="editor-publish-group">
-            <span className="history-controls" aria-hidden="true">
-              ↶&nbsp;&nbsp;↷
-            </span>
-            <button className="publish-button" type="button">
-              Publicar <span aria-hidden="true">⌄</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="editor-body">
-          <nav
-            className="editor-rail"
-            aria-label="Ferramentas do editor demonstrativo"
-          >
-            {editorNav.map((item) => (
-              <button
-                className={
-                  item.active ? "editor-nav-item is-active" : "editor-nav-item"
-                }
-                type="button"
-                key={item.label}
-                aria-label={item.label}
-              >
-                <span aria-hidden="true">{item.icon}</span>
-                <small>{item.label}</small>
-              </button>
-            ))}
-          </nav>
-
-          <div className="editor-controls-panel">
-            <fieldset className="control-card color-card">
-              <legend>Cores</legend>
-              <p>Fundo</p>
-              <div className="swatch-row">
-                <label className="swatch swatch-bg-1">
-                  <input
-                    aria-label="Fundo preto"
-                    type="radio"
-                    name="demo-background"
-                    defaultChecked
-                  />
-                  <span>Preto</span>
-                </label>
-                <label className="swatch swatch-bg-2">
-                  <input
-                    aria-label="Fundo verde"
-                    type="radio"
-                    name="demo-background"
-                  />
-                  <span>Verde</span>
-                </label>
-                <label className="swatch swatch-bg-3">
-                  <input
-                    aria-label="Fundo claro"
-                    type="radio"
-                    name="demo-background"
-                  />
-                  <span>Claro</span>
-                </label>
-              </div>
-              <p>Primária</p>
-              <div className="swatch-row accent-swatches">
-                <label className="swatch swatch-accent-1">
-                  <input
-                    aria-label="Cor esmeralda"
-                    type="radio"
-                    name="demo-accent"
-                    defaultChecked
-                  />
-                  <span>Esmeralda</span>
-                </label>
-                <label className="swatch swatch-accent-2">
-                  <input
-                    aria-label="Cor menta"
-                    type="radio"
-                    name="demo-accent"
-                  />
-                  <span>Menta</span>
-                </label>
-                <label className="swatch swatch-accent-3">
-                  <input
-                    aria-label="Cor azul"
-                    type="radio"
-                    name="demo-accent"
-                  />
-                  <span>Azul</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset className="control-card font-card">
-              <legend>Fontes</legend>
-              <label className="select-label">
-                Título
-                <select defaultValue="manrope" aria-label="Fonte do título">
-                  <option value="manrope">Manrope ExtraBold</option>
-                  <option value="serif">Instrument Serif</option>
-                </select>
-              </label>
-              <label className="select-label">
-                Texto
-                <select defaultValue="manrope" aria-label="Fonte do texto">
-                  <option value="manrope">Manrope Regular</option>
-                  <option value="mono">Geist Mono</option>
-                </select>
-              </label>
-            </fieldset>
-
-            <fieldset className="control-card hover-card">
-              <legend>Efeitos de hover</legend>
-              <div className="effect-grid">
-                <label>
-                  <input
-                    aria-label="Sem efeito"
-                    type="radio"
-                    name="demo-effect"
-                  />
-                  <span>
-                    ∅<small>Nenhum</small>
-                  </span>
-                </label>
-                <label>
-                  <input
-                    aria-label="Efeito de elevação"
-                    type="radio"
-                    name="demo-effect"
-                  />
-                  <span>
-                    ▰<small>Elevação</small>
-                  </span>
-                </label>
-                <label>
-                  <input
-                    aria-label="Efeito de borda"
-                    type="radio"
-                    name="demo-effect"
-                    defaultChecked
-                  />
-                  <span>
-                    ▭<small>Borda</small>
-                  </span>
-                </label>
-              </div>
-              <div className="duration-row">
-                <span>Duração</span>
-                <span className="duration-track" aria-hidden="true">
-                  <i />
-                </span>
-                <strong>300ms</strong>
-              </div>
-            </fieldset>
-          </div>
-
-          <div className="preview-workspace">
-            <article
-              className="link-page-preview"
-              aria-label="Prévia da página de Lucas Ferreira"
-            >
-              <div className="preview-profile">
-                <div className="profile-avatar" aria-hidden="true">
-                  LF
-                  <span />
-                </div>
-                <h2>Lucas Ferreira</h2>
-                <p>Criador de conteúdo</p>
-                <div className="profile-socials" aria-label="Redes sociais">
-                  <span>◎</span>
-                  <span>↗</span>
-                  <span>▶</span>
-                  <span>✦</span>
-                </div>
-              </div>
-
-              <div className="preview-links">
-                {previewLinks.map((link) => (
-                  <a
-                    className={
-                      link.featured
-                        ? "preview-link is-featured"
-                        : "preview-link"
-                    }
-                    href="#recursos"
-                    key={link.label}
-                  >
-                    <span className="preview-link-icon" aria-hidden="true">
-                      {link.icon}
-                    </span>
-                    <span>{link.label}</span>
-                    <span aria-hidden="true">›</span>
-                  </a>
-                ))}
-              </div>
-              <p className="preview-signature">
-                Feito com <strong>ChainLinks</strong>
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default async function Home() {
   const supabase = await createClient();
   const {
@@ -343,9 +101,9 @@ export default async function Home() {
           <Link className="login-link" href="/login">
             Entrar
           </Link>
-          <Link className="button button-small button-primary" href="/register">
+          <LandingButton className="button button-small button-primary" href="/register">
             Criar minha página
-          </Link>
+          </LandingButton>
         </div>
         <details className="mobile-menu">
           <summary aria-label="Abrir menu">☰</summary>
@@ -354,9 +112,9 @@ export default async function Home() {
             <a href="#exemplos">Exemplos</a>
             <a href="#precos">Preços</a>
             <Link href="/login">Entrar</Link>
-            <Link className="button button-primary" href="/register">
+            <LandingButton className="button button-primary" href="/register">
               Criar minha página
-            </Link>
+            </LandingButton>
           </nav>
         </details>
       </header>
@@ -373,13 +131,13 @@ export default async function Home() {
             fontes e efeitos em minutos, sem precisar programar.
           </p>
           <div className="hero-actions">
-            <Link
+            <LandingButton
               className="button button-primary button-large"
               href="/register"
             >
               Começar grátis
-            </Link>
-            <a
+            </LandingButton>
+            <LandingButton
               className="button button-secondary button-large"
               href="#demonstracao"
             >
@@ -387,7 +145,7 @@ export default async function Home() {
                 ▶
               </span>
               Ver demonstração
-            </a>
+            </LandingButton>
           </div>
           <p className="hero-note">
             <span aria-hidden="true">✓</span> Sem cartão <i>•</i> Pronto em
@@ -661,9 +419,9 @@ export default async function Home() {
             Crie sua página e conheça o fluxo completo sem precisar cadastrar um
             cartão.
           </p>
-          <Link className="button button-primary button-large" href="/register">
+          <LandingButton className="button button-primary button-large" href="/register">
             Criar minha página
-          </Link>
+          </LandingButton>
           <small>Leva poucos minutos para ficar online.</small>
         </article>
       </section>
@@ -673,17 +431,7 @@ export default async function Home() {
           <p className="section-kicker">Dúvidas frequentes</p>
           <h2>Antes de começar.</h2>
         </div>
-        <div className="faq-list">
-          {faqs.map((faq, index) => (
-            <details key={faq.question} open={index === 0}>
-              <summary>
-                {faq.question}
-                <span aria-hidden="true">+</span>
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <LandingFaq items={faqs} />
       </section>
 
       <section className="section final-cta" id="comecar">
@@ -692,15 +440,15 @@ export default async function Home() {
         <h2>Um link. Todas as suas possibilidades.</h2>
         <p>Crie uma página profissional, bonita e totalmente sua.</p>
         <div className="final-cta-actions">
-          <Link className="button button-primary button-large" href="/register">
+          <LandingButton className="button button-primary button-large" href="/register">
             Começar grátis
-          </Link>
-          <a
+          </LandingButton>
+          <LandingButton
             className="button button-secondary button-large"
             href="#demonstracao"
           >
             Explorar o editor
-          </a>
+          </LandingButton>
         </div>
         <small>Sem cartão. Sem código. Sem complicação.</small>
       </section>
