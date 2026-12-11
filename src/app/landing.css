@@ -2438,3 +2438,29 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* MUI landing controls preserve the original brand geometry. */
+.site-shell .landing-faq-item {
+  background: transparent;
+  color: #e1e8e4;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin: 0;
+}
+.site-shell .landing-faq-item::before { display: none; }
+.site-shell .landing-faq-item .MuiAccordionSummary-root {
+  min-height: 84px;
+  padding: 0;
+  gap: 20px;
+  font-size: 16px;
+  font-weight: 620;
+}
+.site-shell .landing-faq-item .MuiAccordionSummary-content { margin: 14px 0; }
+.site-shell .landing-faq-item .MuiAccordionSummary-expandIconWrapper.Mui-expanded { transform: rotate(45deg); }
+.site-shell .landing-faq-icon {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,.1); border-radius: 50%; color: var(--green-bright);
+}
+.site-shell .landing-faq-item .MuiAccordionDetails-root { padding: 0 55px 30px 0; color: #829089; font-size: 14px; line-height: 1.72; }
+@media (max-width: 680px) {
+  .site-shell .landing-faq-item .MuiAccordionSummary-root { min-height: 76px; font-size: 14px; }
+}

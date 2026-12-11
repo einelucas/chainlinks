@@ -2,9 +2,9 @@
 
 import OutlinedInput from "@mui/material/OutlinedInput";
 import NativeSelect from "@mui/material/NativeSelect";
-import type { InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from "react";
+import type { InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes, ChangeEventHandler, FocusEventHandler } from "react";
 
-type NativeProps = InputHTMLAttributes<HTMLInputElement> & Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, "rows">;
+type NativeProps = Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "onBlur"> & Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, "rows"> & { onChange?: ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>; onBlur?: FocusEventHandler<HTMLInputElement | HTMLTextAreaElement> };
 
 export function EditorInput({ className, value, onChange, onBlur, onKeyDown, type, rows, disabled, ...nativeProps }: NativeProps) {
   return (
