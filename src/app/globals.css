@@ -699,9 +699,9 @@ button {
   font-weight: 570;
 }
 
-.editor-field input,
-.editor-field select,
-.editor-field textarea,
+.editor-field input:not(.MuiInputBase-input),
+.editor-field select:not(.MuiInputBase-input),
+.editor-field textarea:not(.MuiInputBase-input),
 .color-value-input {
   width: 100%;
   min-width: 0;
@@ -716,36 +716,36 @@ button {
   transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
-.editor-field input,
-.editor-field select,
+.editor-field input:not(.MuiInputBase-input),
+.editor-field select:not(.MuiInputBase-input),
 .color-value-input {
   height: 42px;
   padding: 0 13px;
 }
 
-.editor-field textarea {
+.editor-field textarea:not(.MuiInputBase-input) {
   min-height: 100px;
   padding: 12px 13px 28px;
   resize: vertical;
   line-height: 1.55;
 }
 
-.editor-field input::placeholder,
-.editor-field textarea::placeholder,
+.editor-field input:not(.MuiInputBase-input)::placeholder,
+.editor-field textarea:not(.MuiInputBase-input)::placeholder,
 .color-value-input::placeholder {
   color: var(--admin-muted-2);
 }
 
-.editor-field input:hover,
-.editor-field select:hover,
-.editor-field textarea:hover,
+.editor-field input:not(.MuiInputBase-input):hover,
+.editor-field select:not(.MuiInputBase-input):hover,
+.editor-field textarea:not(.MuiInputBase-input):hover,
 .color-value-input:hover {
   border-color: rgba(var(--admin-overlay-rgb), 0.18);
 }
 
-.editor-field input:focus,
-.editor-field select:focus,
-.editor-field textarea:focus,
+.editor-field input:not(.MuiInputBase-input):focus,
+.editor-field select:not(.MuiInputBase-input):focus,
+.editor-field textarea:not(.MuiInputBase-input):focus,
 .color-value-input:focus {
   border-color: rgba(var(--admin-green-rgb), 0.52);
   background: var(--admin-panel-soft);
@@ -2738,7 +2738,7 @@ button {
     height: 38px;
   }
 
-  .editor-item-summary > .editor-switch small {
+  .editor-item-summary > .mui-editor-switch small {
     display: none;
   }
 
@@ -2878,3 +2878,46 @@ button {
 /* MUI controls coexist with legacy editor styles during incremental migration. */
 .mui-editor-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 4px; }
 .mui-editor-switch small { color: var(--admin-muted); font-size: 11px; }
+
+/* Shared MUI editor controls. Legacy layout classes remain deliberately scoped. */
+.admin-root .editor-mui-input {
+  min-width: 0;
+  color: var(--admin-text);
+  background: var(--admin-panel-soft);
+  font-family: var(--chainlinks-font);
+  font-size: 13px;
+  border-radius: var(--admin-radius-sm);
+}
+.admin-root .editor-mui-input .MuiOutlinedInput-notchedOutline {
+  border-color: var(--admin-border-strong);
+}
+.admin-root .editor-mui-input:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--admin-muted-2);
+}
+.admin-root .editor-mui-input.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--admin-green);
+}
+.admin-root .editor-mui-input.Mui-error .MuiOutlinedInput-notchedOutline {
+  border-color: var(--admin-red);
+}
+.admin-root .editor-mui-input .MuiInputBase-input:not(textarea) {
+  min-height: 22px;
+  padding: 9px 12px;
+}
+.admin-root .editor-mui-input select.MuiInputBase-input { padding-right: 32px; }
+.admin-root .editor-mui-input textarea.MuiInputBase-input { line-height: 1.55; }
+.admin-root .editor-url-field .editor-mui-input { background: transparent; }
+.admin-root .editor-url-field .MuiOutlinedInput-notchedOutline { border: 0; }
+.admin-root .editor-url-field .MuiInputBase-input { box-shadow: none; }
+.admin-root .color-value-input.editor-mui-input,
+.admin-root .icon-library-search.editor-mui-input {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.admin-root .color-value-input.editor-mui-input { font-family: ui-monospace, monospace; }
+.admin-root .color-value-input .MuiInputBase-input { font: inherit; }
+@media (max-width: 680px) {
+  .admin-root .editor-mui-input .MuiInputBase-input { font-size: 16px; }
+  .admin-root .editor-item-summary > .mui-editor-switch small { display: none; }
+}

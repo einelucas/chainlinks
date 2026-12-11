@@ -1,5 +1,6 @@
 "use client";
 
+import { EditorInput } from "@/components/ui/EditorInput";
 import ButtonBase from "@mui/material/ButtonBase";
 import Switch from "@mui/material/Switch";
 import Paper from "@mui/material/Paper";
@@ -96,7 +97,7 @@ export default function ProfileTab({
         <div className="editor-field-grid">
           <label className="editor-field">
             <span>Nome exibido</span>
-            <input
+            <EditorInput
               type="text"
               value={displayName}
               onChange={(event) => onUpdate({ displayName: event.target.value })}
@@ -106,7 +107,7 @@ export default function ProfileTab({
 
           <label className="editor-field">
             <span>Bio / descrição</span>
-            <textarea
+            <EditorInput
               value={bio}
               rows={4}
               maxLength={180}
@@ -131,9 +132,10 @@ export default function ProfileTab({
           <span>Endereço da sua página</span>
           <div className={`editor-url-field ${usernameError ? "has-error" : ""}`}>
             <span>chainlinks.me/</span>
-            <input
+            <EditorInput
               type="text"
               value={localUsername}
+              aria-invalid={Boolean(usernameError)}
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}

@@ -1,5 +1,6 @@
 "use client";
 
+import { EditorInput } from "@/components/ui/EditorInput";
 import ButtonBase from "@mui/material/ButtonBase";
 import { useMemo, useState } from "react";
 import {
@@ -45,10 +46,11 @@ export default function IconLibraryPicker({
   return (
     <div className="icon-library">
       <div className="icon-library-controls">
-        <input
+        <EditorInput
           type="text"
           className="icon-library-search"
           placeholder="Buscar ícone (ex: whatsapp)"
+          aria-label="Buscar ícone"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

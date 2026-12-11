@@ -1,6 +1,7 @@
 "use client";
 
 import ButtonBase from "@mui/material/ButtonBase";
+import Modal from "@mui/material/Modal";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import type { LinkItemData, PageTheme, SocialIconData } from "@/lib/types";
@@ -583,39 +584,28 @@ export default function AdminDashboard() {
         <span>Ver preview</span>
       </ButtonBase>
 
-      {mobilePreviewOpen && (
-        <div className="admin-preview-modal" role="dialog" aria-modal="true" aria-label="Preview da página">
-          <button
-            type="button"
-            className="admin-preview-backdrop"
-            onClick={() => setMobilePreviewOpen(false)}
-            aria-label="Fechar preview"
-          />
-          <section className="admin-preview-sheet">
-            <header>
-              <div>
-                <span>Preview ao vivo</span>
-                <small>As alterações aparecem instantaneamente</small>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMobilePreviewOpen(false)}
-                aria-label="Fechar preview"
-              >
-                <CloseAdminIcon />
-              </button>
-            </header>
-            <div className="admin-preview-sheet-scroll">
-              <LivePreview
-                theme={previewTheme}
-                links={page.links}
-                socials={page.socialIcons}
-                embedded
-              />
+      <Modal
+        open={mobilePreviewOpen}
+        onClose={() => setMobilePreviewOpen(false)}
+        disablePortal
+        slotProps={{ backdrop: { sx: { backdropFilter: "blur(8px)", backgroundColor: "rgba(0,0,0,.72)" } } }}
+        sx={{ zIndex: 1300 }}
+      >
+        <section className="admin-preview-sheet" role="dialog" aria-modal="true" aria-label="Preview da página" tabIndex={-1}>
+          <header>
+            <div>
+              <span>Preview ao vivo</span>
+              <small>As alterações aparecem instantaneamente</small>
             </div>
-          </section>
-        </div>
-      )}
+            <ButtonBase type="button" onClick={() => setMobilePreviewOpen(false)} aria-label="Fechar preview">
+              <CloseAdminIcon />
+            </ButtonBase>
+          </header>
+          <div className="admin-preview-sheet-scroll">
+            <LivePreview theme={previewTheme} links={page.links} socials={page.socialIcons} embedded />
+          </div>
+        </section>
+      </Modal>
     </div>
   );
 }

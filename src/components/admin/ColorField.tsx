@@ -1,5 +1,6 @@
 "use client";
 
+import { EditorInput } from "@/components/ui/EditorInput";
 import ButtonBase from "@mui/material/ButtonBase";
 import { useEffect, useRef, useState } from "react";
 import { HexAlphaColorPicker } from "react-colorful";
@@ -128,7 +129,7 @@ export default function ColorField({ label, value, onChange }: Props) {
           />
         </ButtonBase>
 
-        <input
+        <EditorInput
           type="text"
           value={draft}
           onChange={(event) => {
@@ -161,6 +162,7 @@ export default function ColorField({ label, value, onChange }: Props) {
           spellCheck={false}
           className={`color-value-input ${invalid ? "has-error" : ""}`}
           aria-invalid={invalid}
+          aria-label={label}
         />
       </div>
 

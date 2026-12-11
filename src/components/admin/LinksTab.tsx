@@ -1,5 +1,6 @@
 "use client";
 
+import { EditorInput } from "@/components/ui/EditorInput";
 import ButtonBase from "@mui/material/ButtonBase";
 import Switch from "@mui/material/Switch";
 import Paper from "@mui/material/Paper";
@@ -91,7 +92,7 @@ export default function LinksTab({
         <div className="editor-field-grid editor-field-grid-2">
           <label className="editor-field">
             <span>Título do link</span>
-            <input
+            <EditorInput
               type="text"
               placeholder="Ex: Meu Instagram"
               value={newLabel}
@@ -100,7 +101,7 @@ export default function LinksTab({
           </label>
           <label className="editor-field">
             <span>URL de destino</span>
-            <input
+            <EditorInput
               type="url"
               placeholder="https://..."
               value={newUrl}
@@ -263,7 +264,7 @@ function SortableLinkRow({
           <div className="editor-field-grid editor-field-grid-2">
             <label className="editor-field">
               <span>Título</span>
-              <input
+              <EditorInput
                 type="text"
                 value={link.label}
                 onChange={(event) => onUpdate(link.id, { label: event.target.value })}
@@ -271,7 +272,7 @@ function SortableLinkRow({
             </label>
             <label className="editor-field">
               <span>URL de destino</span>
-              <input
+              <EditorInput
                 type="url"
                 value={link.url}
                 onChange={(event) => onUpdate(link.id, { url: event.target.value })}

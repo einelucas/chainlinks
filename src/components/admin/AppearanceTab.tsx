@@ -1,5 +1,6 @@
 "use client";
 
+import { EditorSelect } from "@/components/ui/EditorInput";
 import ButtonBase from "@mui/material/ButtonBase";
 import Switch from "@mui/material/Switch";
 import Paper from "@mui/material/Paper";
@@ -228,14 +229,14 @@ export default function AppearanceTab(props: Props) {
           >
             <label className="editor-field">
               <span>Família da fonte</span>
-              <select
+              <EditorSelect
                 value={props.fontFamily}
                 onChange={(event) => onUpdate({ fontFamily: event.target.value })}
               >
                 {FONT_OPTIONS.map((font) => (
                   <option key={font} value={font}>{font}</option>
                 ))}
-              </select>
+              </EditorSelect>
             </label>
 
             <RangeControl
