@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import type { LinkItemData, PageTheme, SocialIconData } from "@/lib/types";
@@ -385,13 +386,13 @@ export default function AdminDashboard() {
             Verifique DATABASE_URL, rode as migrations do Prisma e confirme que a
             sessão ainda está válida.
           </small>
-          <button
+          <ButtonBase
             type="button"
             onClick={() => setReloadKey((value) => value + 1)}
             className="admin-primary-button"
           >
             Tentar novamente
-          </button>
+          </ButtonBase>
         </div>
       </div>
     );
@@ -427,7 +428,7 @@ export default function AdminDashboard() {
           {TABS.filter((item) => item.eyebrow === "Conteúdo").map((item) => {
             const Icon = item.icon;
             return (
-              <button
+              <ButtonBase
                 type="button"
                 key={item.id}
                 onClick={() => setTab(item.id)}
@@ -437,7 +438,7 @@ export default function AdminDashboard() {
                 <Icon />
                 <span>{item.label}</span>
                 {item.id === "links" && <small>{page.links.length}</small>}
-              </button>
+              </ButtonBase>
             );
           })}
 
@@ -447,7 +448,7 @@ export default function AdminDashboard() {
           {TABS.filter((item) => item.eyebrow !== "Conteúdo").map((item) => {
             const Icon = item.icon;
             return (
-              <button
+              <ButtonBase
                 type="button"
                 key={item.id}
                 onClick={() => setTab(item.id)}
@@ -456,7 +457,7 @@ export default function AdminDashboard() {
               >
                 <Icon />
                 <span>{item.label}</span>
-              </button>
+              </ButtonBase>
             );
           })}
         </nav>
@@ -475,7 +476,7 @@ export default function AdminDashboard() {
           {TABS.map((item) => {
             const Icon = item.icon;
             return (
-              <button
+              <ButtonBase
                 type="button"
                 role="tab"
                 aria-selected={tab === item.id}
@@ -485,7 +486,7 @@ export default function AdminDashboard() {
               >
                 <Icon />
                 <span>{item.label}</span>
-              </button>
+              </ButtonBase>
             );
           })}
         </div>
@@ -573,14 +574,14 @@ export default function AdminDashboard() {
         </aside>
       </div>
 
-      <button
+      <ButtonBase
         type="button"
         className="admin-mobile-preview-button"
         onClick={() => setMobilePreviewOpen(true)}
       >
         <DeviceIcon />
         <span>Ver preview</span>
-      </button>
+      </ButtonBase>
 
       {mobilePreviewOpen && (
         <div className="admin-preview-modal" role="dialog" aria-modal="true" aria-label="Preview da página">

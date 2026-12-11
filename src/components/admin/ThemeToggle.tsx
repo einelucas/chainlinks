@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "./AdminIcons";
 
@@ -49,7 +50,7 @@ export default function ThemeToggle({ initialTheme }: { initialTheme: "light" | 
   }
 
   return (
-    <button
+    <ButtonBase
       type="button"
       onClick={toggle}
       className="admin-icon-button admin-theme-toggle"
@@ -57,6 +58,6 @@ export default function ThemeToggle({ initialTheme }: { initialTheme: "light" | 
       title={theme === "light" ? "Tema escuro" : "Tema claro"}
     >
       {theme === "light" ? <MoonIcon /> : <SunIcon />}
-    </button>
+    </ButtonBase>
   );
 }

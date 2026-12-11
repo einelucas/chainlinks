@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
@@ -60,7 +61,7 @@ export default function AdminTopbar({
 
           <ThemeToggle initialTheme={initialTheme} />
 
-          <button
+          <ButtonBase
             type="button"
             onClick={handleSignOut}
             className="admin-icon-button admin-logout-button"
@@ -68,7 +69,7 @@ export default function AdminTopbar({
             title="Sair da conta"
           >
             <LogoutIcon />
-          </button>
+          </ButtonBase>
         </div>
       </div>
     </header>

@@ -1,3 +1,6 @@
+"use client";
+
+import Slider from "@mui/material/Slider";
 export default function RangeControl({
   label,
   valueLabel,
@@ -19,22 +22,21 @@ export default function RangeControl({
   minLabel?: string;
   maxLabel?: string;
 }) {
-  const progress = ((value - min) / (max - min)) * 100;
-
   return (
     <div className="editor-range-field">
       <div className="editor-range-heading">
         <span>{label}</span>
         <strong>{valueLabel}</strong>
       </div>
-      <input
-        type="range"
+      <Slider
+        size="small"
+        aria-label={label}
         min={min}
         max={max}
         step={step}
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        style={{ "--range-progress": `${progress}%` } as React.CSSProperties}
+        onChange={(_, next) => { if (typeof next === "number") onChange(next); }}
+        sx={{ color: "var(--admin-green)", "& .MuiSlider-rail": { backgroundColor: "var(--admin-track)", opacity: 1 } }}
       />
       {(minLabel || maxLabel) && (
         <div className="editor-range-labels">

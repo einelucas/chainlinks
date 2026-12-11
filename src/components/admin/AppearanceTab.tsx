@@ -1,5 +1,8 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
+import Switch from "@mui/material/Switch";
+import Paper from "@mui/material/Paper";
 import { useState } from "react";
 import type { ButtonSize } from "@/lib/types";
 import { FONT_OPTIONS } from "@/lib/types";
@@ -75,7 +78,7 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="editor-card appearance-card">
+    <Paper component="section" elevation={0} className="editor-card appearance-card">
       <div className="editor-card-heading">
         <span className="editor-card-icon">{icon}</span>
         <div>
@@ -84,7 +87,7 @@ function SectionCard({
         </div>
       </div>
       <div className="appearance-card-body">{children}</div>
-    </section>
+    </Paper>
   );
 }
 
@@ -104,7 +107,7 @@ export default function AppearanceTab(props: Props) {
         {SECTIONS.map((item) => {
           const Icon = item.icon;
           return (
-            <button
+            <ButtonBase
               type="button"
               key={item.id}
               onClick={() => setSection(item.id)}
@@ -113,7 +116,7 @@ export default function AppearanceTab(props: Props) {
             >
               <Icon />
               <span>{item.label}</span>
-            </button>
+            </ButtonBase>
           );
         })}
       </nav>
@@ -145,7 +148,7 @@ export default function AppearanceTab(props: Props) {
                 },
                 { value: "image", label: "Imagem", preview: props.bgImage ? `url(${props.bgImage})` : "linear-gradient(135deg,#252525,#101010)" },
               ].map((option) => (
-                <button
+                <ButtonBase
                   type="button"
                   key={option.value}
                   onClick={() => onUpdate({ bgType: option.value })}
@@ -154,7 +157,7 @@ export default function AppearanceTab(props: Props) {
                   <i style={{ background: option.preview }} />
                   <span>{option.label}</span>
                   <small>{props.bgType === option.value ? "Selecionado" : "Usar estilo"}</small>
-                </button>
+                </ButtonBase>
               ))}
             </div>
 
@@ -277,7 +280,7 @@ export default function AppearanceTab(props: Props) {
               <span className="appearance-field-label">Tamanho dos botões</span>
               <div className="appearance-choice-grid appearance-size-choices">
                 {BUTTON_SIZES.map((size) => (
-                  <button
+                  <ButtonBase
                     type="button"
                     key={size.value}
                     onClick={() => onUpdate({ buttonSize: size.value })}
@@ -286,7 +289,7 @@ export default function AppearanceTab(props: Props) {
                     <i className={`button-size-demo is-${size.value}`} />
                     <strong>{size.label}</strong>
                     <small>{size.detail}</small>
-                  </button>
+                  </ButtonBase>
                 ))}
               </div>
             </div>
@@ -369,13 +372,10 @@ export default function AppearanceTab(props: Props) {
                   <strong>Compartilhar página</strong>
                   <small>Exibe um atalho de compartilhamento no topo.</small>
                 </span>
-                <span className="editor-switch editor-switch-large">
-                  <input
-                    type="checkbox"
-                    checked={props.showShareButton}
+                <span className="mui-editor-switch">
+                  <Switch size="small" checked={props.showShareButton}
                     onChange={(event) => onUpdate({ showShareButton: event.target.checked })}
                   />
-                  <span aria-hidden="true" />
                 </span>
               </label>
 
@@ -384,13 +384,10 @@ export default function AppearanceTab(props: Props) {
                   <strong>QR Code</strong>
                   <small>Permite abrir a página rapidamente em outro dispositivo.</small>
                 </span>
-                <span className="editor-switch editor-switch-large">
-                  <input
-                    type="checkbox"
-                    checked={props.showQrButton}
+                <span className="mui-editor-switch">
+                  <Switch size="small" checked={props.showQrButton}
                     onChange={(event) => onUpdate({ showQrButton: event.target.checked })}
                   />
-                  <span aria-hidden="true" />
                 </span>
               </label>
             </SectionCard>
