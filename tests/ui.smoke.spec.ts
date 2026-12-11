@@ -16,7 +16,10 @@ for (const route of ["/", "/login", "/register"]) {
 test("login form and signup navigation", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("textbox", { name: "Email" }).fill("test@example.com");
-  await page.getByLabel("Senha", { exact: true }).fill("example-password");
+  const password = page.getByLabel(/^Senha/);
+  await expect(password).toHaveAttribute("type", "password");
+  await password.fill("example-password");
+  await expect(password).toHaveValue("example-password");
   await expect(page.getByRole("button", { name: "Entrar", exact: true })).toBeEnabled();
   await page.getByRole("link", { name: "Criar conta" }).click();
   await expect(page).toHaveURL(/\/register$/);
