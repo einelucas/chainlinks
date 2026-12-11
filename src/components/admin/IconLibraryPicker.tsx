@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useMemo, useState } from "react";
 import {
   ALL_ICONS,
@@ -53,14 +54,14 @@ export default function IconLibraryPicker({
         />
         <div className="icon-library-modes">
           {availableModes.map((m) => (
-            <button
+            <ButtonBase
               key={m.value}
               type="button"
               className={`icon-library-mode ${mode === m.value ? "is-active" : ""}`}
               onClick={() => setMode(m.value)}
             >
               {m.label}
-            </button>
+            </ButtonBase>
           ))}
         </div>
       </div>
@@ -72,13 +73,13 @@ export default function IconLibraryPicker({
             <img src={value} alt="" />
           </span>
           <span className="icon-library-current-label">Ícone selecionado</span>
-          <button
+          <ButtonBase
             type="button"
             className="icon-library-clear"
             onClick={() => onChange(null)}
           >
             Remover
-          </button>
+          </ButtonBase>
         </div>
       )}
 
@@ -116,7 +117,7 @@ function IconGrid({
   return (
     <div className="icon-library-grid">
       {icons.map((icon) => (
-        <button
+        <ButtonBase
           key={icon.slug}
           type="button"
           className="icon-library-item"
@@ -125,7 +126,7 @@ function IconGrid({
         >
           <IconPreview icon={icon} mode={mode} />
           <span>{icon.title}</span>
-        </button>
+        </ButtonBase>
       ))}
     </div>
   );

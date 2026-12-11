@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useRef, useState } from "react";
 import { ImageIcon, TrashIcon, UploadIcon } from "./AdminIcons";
 
@@ -66,7 +67,7 @@ export default function ImageUploadField({
           if (file) handleFile(file);
         }}
       >
-        <button
+        <ButtonBase
           type="button"
           className="image-upload-preview"
           onClick={() => inputRef.current?.click()}
@@ -78,7 +79,7 @@ export default function ImageUploadField({
           ) : (
             <ImageIcon />
           )}
-        </button>
+        </ButtonBase>
 
         <div className="image-upload-copy">
           <strong>{value ? "Imagem adicionada" : "Adicione uma imagem"}</strong>
@@ -88,12 +89,12 @@ export default function ImageUploadField({
               : `Arraste o arquivo aqui ou escolha no dispositivo · até ${maxSizeMb}MB`}
           </span>
           <div className="image-upload-actions">
-            <button type="button" onClick={() => inputRef.current?.click()}>
+            <ButtonBase type="button" onClick={() => inputRef.current?.click()}>
               <UploadIcon />
               {value ? "Trocar imagem" : "Escolher imagem"}
-            </button>
+            </ButtonBase>
             {value && (
-              <button
+              <ButtonBase
                 type="button"
                 className="is-remove"
                 onClick={() => {
@@ -103,7 +104,7 @@ export default function ImageUploadField({
               >
                 <TrashIcon />
                 Remover
-              </button>
+              </ButtonBase>
             )}
           </div>
         </div>

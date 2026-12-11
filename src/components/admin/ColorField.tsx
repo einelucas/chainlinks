@@ -1,5 +1,6 @@
 "use client";
 
+import ButtonBase from "@mui/material/ButtonBase";
 import { useEffect, useRef, useState } from "react";
 import { HexAlphaColorPicker } from "react-colorful";
 
@@ -114,7 +115,7 @@ export default function ColorField({ label, value, onChange }: Props) {
       <label className="color-field-label">{label}</label>
 
       <div className="color-field-control">
-        <button
+        <ButtonBase
           type="button"
           onClick={() => setOpen((current) => !current)}
           className="color-swatch-button"
@@ -125,7 +126,7 @@ export default function ColorField({ label, value, onChange }: Props) {
             className="color-swatch"
             style={{ background: value }}
           />
-        </button>
+        </ButtonBase>
 
         <input
           type="text"
