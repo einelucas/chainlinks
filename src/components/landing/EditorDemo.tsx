@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ButtonBase from "@mui/material/ButtonBase";
 
 const editorNav = [
