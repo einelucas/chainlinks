@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/manrope";
 import "./globals.css";
+import AppProviders from "@/components/ui/AppProviders";
 import "./landing.css";
 
 export const metadata: Metadata = {
@@ -15,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-neutral-950">{children}</body>
+      <body className="min-h-full flex flex-col bg-neutral-950"><AppProviders>{children}</AppProviders></body>
     </html>
   );
 }

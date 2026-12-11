@@ -11,7 +11,7 @@
   --mint: #83f3c6;
   --black: #04100b;
   color: var(--foreground);
-  font-family: Inter, "Segoe UI", sans-serif;
+  font-family: var(--chainlinks-font);
   text-rendering: optimizeLegibility;
 }
 

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { prisma } from "@/lib/prisma";
+import AdminThemeProvider from "@/components/ui/AdminThemeProvider";
 import AdminTopbar from "@/components/admin/AdminTopbar";
 
 export default async function AdminLayout({
@@ -42,12 +43,14 @@ export default async function AdminLayout({
 
   return (
     <div className="admin-root" data-theme={theme} suppressHydrationWarning>
+      <AdminThemeProvider initialTheme={isLight ? "light" : "dark"}>
       <AdminTopbar
         username={username}
         userName={userName}
         initialTheme={isLight ? "light" : "dark"}
       />
       <div className="admin-content-root">{children}</div>
+      </AdminThemeProvider>
     </div>
   );
 }
