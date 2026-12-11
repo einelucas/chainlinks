@@ -37,7 +37,7 @@ O painel reúne gerenciamento de conteúdo, identidade visual e pré-visualizaç
 | Camada | Tecnologias |
 | --- | --- |
 | Aplicação | Next.js 16, React 19 e TypeScript |
-| Interface | Tailwind CSS 4, CSS Modules, `react-colorful` e Simple Icons |
+| Interface | Material UI 7, Emotion, Manrope Variable, Tailwind CSS 4, CSS Modules, `react-colorful` e Simple Icons |
 | Autenticação | Supabase Auth e `@supabase/ssr` |
 | Dados | PostgreSQL, Prisma ORM e Zod |
 | Interação | dnd-kit para ordenação por arrastar e soltar |
@@ -134,3 +134,7 @@ No MVP, foto de perfil, fundo e ícones personalizados podem ser armazenados com
 - Armazenamento externo de imagens
 - Internacionalização
 - Testes automatizados dos principais fluxos
+
+## Design system
+
+A interface do produto usa Manrope Variable (Fontsource, hospedada no próprio build), Material UI e o tema central `src/components/ui/theme.ts`. O painel acompanha o cookie de tema existente. O CSS legado permanece durante a migração incremental; a fonte configurável das páginas públicas não foi alterada.
